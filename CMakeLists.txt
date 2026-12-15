@@ -16,7 +16,7 @@ target_include_directories(bank_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_options(bank_core PRIVATE -Wall -Wextra)
 
 # Консольная программа
-add_executable(bank_console main.cpp Menu.cpp)
+add_executable(bank_console Main.cpp Menu.cpp)
 target_link_libraries(bank_console PRIVATE bank_core)
 
 # Тесты GoogleTest
