@@ -27,7 +27,7 @@
 | `Client.hpp`, `Client.cpp` | клиент банка |
 | `Bank.hpp`, `Bank.cpp` | банк: клиенты, счета и операции с ними |
 | `Menu.hpp`, `Menu.cpp` | консольное меню сотрудника и клиента |
-| `main.cpp` | выбор роли при запуске |
+| `Main.cpp` | выбор роли при запуске |
 | `AccountTest.cpp`, `BankTest.cpp` | тесты GoogleTest |
 | `CMakeLists.txt`, `Makefile` | сборка |
 
