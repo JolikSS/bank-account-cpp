@@ -3,7 +3,7 @@ all: main tests
 
 # Собрать программу
 main:
-	g++ -std=c++17 Account.cpp AccountTypes.cpp Bank.cpp Client.cpp Menu.cpp main.cpp -o main
+	g++ -std=c++17 Account.cpp AccountTypes.cpp Bank.cpp Client.cpp Menu.cpp Main.cpp -o main
 
 # Собрать тесты
 tests:
