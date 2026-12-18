@@ -9,7 +9,7 @@ Account::Account(const std::string& name, const std::string& number) // конс
 
 void Account::withdraw(int amount) // общий порядок снятия для всех типов счетов ("шаблонный метод")
 {
-    if (amount < 10)
+    if (amount < MIN_AMOUNT)
     {
         throw std::invalid_argument("Минимальная сумма для снятия денег 10р");
     }
@@ -20,7 +20,7 @@ void Account::withdraw(int amount) // общий порядок снятия д�
 
 void Account::add(int amount)
 {
-    if (amount < 10)
+    if (amount < MIN_AMOUNT)
     {
         throw std::invalid_argument("Минимальная сумма для пополнения 10 рублей");
     }

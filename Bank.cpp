@@ -1,8 +1,8 @@
 #include "Bank.hpp"
 #include <stdexcept>
 
-// функция, которая создает счет нужного типа ("фабрика"): банку не нужно знать, как устроен каждый тип
-static std::unique_ptr<Account> createAccount(AccountType type, const std::string& name, const std::string& number)
+// функция, которая создает счет нужного типа 
+std::unique_ptr<Account> Bank::createAccount(AccountType type, const std::string& name, const std::string& number)
 {
     if (type == AccountType::Credit)
     {
@@ -52,7 +52,7 @@ void Bank::transfer(const std::string& sender, const std::string& recipient, int
     {
         throw std::invalid_argument("Нельзя переводить деньги на тот же счет");
     }
-    if (amount < 10)
+    if (amount < Account::MIN_AMOUNT)
     {
         throw std::invalid_argument("Минимальная сумма для перевода 10 рублей");
     }

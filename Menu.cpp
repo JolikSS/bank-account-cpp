@@ -3,9 +3,39 @@
 #include <stdexcept>
 #include <vector>
 
-//Ввод
+Menu::Menu(Bank& bank) : bank(bank) // ссылку можно задать только здесь, в списке инициализации
+{
+}
 
-int readChoice(int maxChoice)
+// Запуск
+
+void Menu::run()
+{
+    int role = -1;
+    while (role != 0) // крутимся, пока не выбрали "Выход"
+    {
+        std::cout << "\nБанк\n"
+                  << "1. Войти как сотрудник\n"
+                  << "2. Войти как клиент\n"
+                  << "0. Выход\n";
+        role = readChoice(2);
+
+        if (role == 1)
+        {
+            employeeMenu();
+        }
+        else if (role == 2)
+        {
+            clientLogin();
+        }
+    }
+
+    std::cout << "Завершение работы\n";
+}
+
+// Ввод
+
+int Menu::readChoice(int maxChoice) const
 {
     int choice;
     if (!(std::cin >> choice)) // прочитать число не получилось
@@ -26,7 +56,7 @@ int readChoice(int maxChoice)
     return choice;
 }
 
-std::string readText(const std::string& prompt)
+std::string Menu::readText(const std::string& prompt) const
 {
     std::string text;
     std::cout << prompt;
@@ -34,7 +64,7 @@ std::string readText(const std::string& prompt)
     return text;
 }
 
-int readAmount()
+int Menu::readAmount() const
 {
     int amount;
     std::cout << "Сумма: ";
@@ -47,24 +77,7 @@ int readAmount()
     return amount;
 }
 
-// ================= Вывод =================
-
-// функция, которая превращает тип операции в слово для вывода (static - видна только в этом файле)
-static std::string transactionName(TransactionType type)
-{
-    if (type == TransactionType::Deposit)
-    {
-        return "Пополнение";
-    }
-    if (type == TransactionType::Withdrawal)
-    {
-        return "Снятие";
-    }
-    return "Проценты";
-}
-
-// функция, которая спрашивает тип нового счета
-static AccountType readAccountType()
+AccountType Menu::readAccountType() const
 {
     std::cout << "Тип счёта: 1 - дебетовый, 2 - кредитный, 3 - вклад: ";
     int choice = readChoice(3);
@@ -83,7 +96,9 @@ static AccountType readAccountType()
     throw std::invalid_argument("Неизвестный тип счёта");
 }
 
-void printAccount(const Account& acc)
+// Вывод
+
+void Menu::printAccount(const Account& acc) const
 {
     std::cout << "Владелец: " << acc.getName() << "\n"
               << "Номер счёта: " << acc.getNumber() << "\n"
@@ -96,12 +111,11 @@ void printAccount(const Account& acc)
     }
     for (const Transaction& t : acc.getHistory())
     {
-        std::string type = transactionName(t.type); // тип операции превращаем в слово
-        std::cout << "  " << type << " " << t.amount << " руб., баланс после: " << t.balanceAfter << " руб.\n";
+        std::cout << "  " << t.getTypeName() << " " << t.getAmount() << " руб., баланс после: " << t.getBalanceAfter() << " руб.\n";
     }
 }
 
-void printClientAccounts(const Bank& bank, const Client& client)
+void Menu::printClientAccounts(const Client& client) const
 {
     std::cout << "Клиент: " << client.getName() << " (" << client.getId() << ")\n";
     if (client.getAccountNumbers().empty())
@@ -115,9 +129,24 @@ void printClientAccounts(const Bank& bank, const Client& client)
     }
 }
 
-// ================= Меню сотрудника =================
+void Menu::printAllAccounts() const
+{
+    std::vector<std::string> numbers = bank.getAccountNumbers();
+    if (numbers.empty())
+    {
+        std::cout << "Счетов пока нет\n";
+    }
+    for (const std::string& number : numbers)
+    {
+        const Account& acc = bank.getAccount(number);
+        std::cout << "Счёт " << number << " - " << acc.getName() << ", " << acc.getType()
+                  << ", " << acc.checkBalance() << " руб.\n";
+    }
+}
 
-void employeeMenu(Bank& bank)
+// Меню сотрудника
+
+void Menu::employeeMenu()
 {
     int choice = -1;
     while (choice != 0)
@@ -179,22 +208,12 @@ void employeeMenu(Bank& bank)
             }
             else if (choice == 7)
             {
-                std::vector<std::string> numbers = bank.getAccountNumbers();
-                if (numbers.empty())
-                {
-                    std::cout << "Счетов пока нет\n";
-                }
-                for (const std::string& number : numbers)
-                {
-                    const Account& acc = bank.getAccount(number);
-                    std::cout << "Счёт " << number << " - " << acc.getName() << ", " << acc.getType()
-                              << ", " << acc.checkBalance() << " руб.\n";
-                }
+                printAllAccounts();
             }
             else if (choice == 8)
             {
                 std::string clientId = readText("Номер клиента: ");
-                printClientAccounts(bank, bank.getClient(clientId));
+                printClientAccounts(bank.getClient(clientId));
             }
             else if (choice == 9)
             {
@@ -209,9 +228,23 @@ void employeeMenu(Bank& bank)
     }
 }
 
-// ================= Меню клиента =================
+// Меню клиента
 
-void clientMenu(Bank& bank, const std::string& clientId)
+void Menu::clientLogin()
+{
+    try
+    {
+        std::string clientId = readText("Номер клиента: ");
+        bank.getClient(clientId); // если такого клиента нет, вылетит исключение "Клиент не найден"
+        clientMenu(clientId);
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << "Ошибка: " << e.what() << "\n";
+    }
+}
+
+void Menu::clientMenu(const std::string& clientId)
 {
     int choice = -1;
     while (choice != 0)
@@ -227,7 +260,7 @@ void clientMenu(Bank& bank, const std::string& clientId)
         {
             if (choice == 1)
             {
-                printClientAccounts(bank, bank.getClient(clientId));
+                printClientAccounts(bank.getClient(clientId));
             }
             else if (choice == 2)
             {

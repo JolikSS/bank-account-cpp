@@ -13,6 +13,7 @@ private:
     std::string number; // номер счета
     std::vector<Transaction> history; // история счета
 public:
+    static constexpr int MIN_AMOUNT = 10; // минимальная сумма операции; static - одна на весь класс, а не своя у каждого счета
     Account(const std::string& name, const std::string& number); // конструктор - задает имя владельца и номер счета
     virtual ~Account() = default; // виртуальный деструктор: счета удаляются через указатель на Account
     void withdraw(int amount); // функция для снятия денег с баланса (общий порядок для всех счетов)

@@ -18,6 +18,8 @@ private:
     std::map<std::string, Client> clients; // словарь клиентов
     int nextClientNumber = 1001; // счетчик для номера следующего клиента
     Client& findClient(const std::string& clientId); // поиск клиента для изменения
+    // "фабрика": функция, которая создает счет нужного типа; static - потому что ей не нужны поля банка
+    static std::unique_ptr<Account> createAccount(AccountType type, const std::string& name, const std::string& number);
 
 public:
     std::string openAccount(const std::string& clientId, AccountType type = AccountType::Debit); // функция для открытия счета нужного типа клиенту по его номеру

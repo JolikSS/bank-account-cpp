@@ -7,6 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # файл для подсветки ко�
 
 # Модель банка: общая библиотека для консольной программы и тестов
 add_library(bank_core STATIC
+    Transaction.cpp
     Account.cpp
     AccountTypes.cpp
     Client.cpp

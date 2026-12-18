@@ -95,9 +95,9 @@ TEST(AccountTest, AddRecordsHistoryDeposit) // тест на запись опе
     DebitAccount acc("Mikhail", "40817-1001");
     acc.add(100);
     ASSERT_EQ(acc.getHistory().size(), 1u);
-    EXPECT_EQ(acc.getHistory()[0].type, TransactionType::Deposit);
-    EXPECT_EQ(acc.getHistory()[0].amount, 100);
-    EXPECT_EQ(acc.getHistory()[0].balanceAfter, 100);
+    EXPECT_EQ(acc.getHistory()[0].getType(), TransactionType::Deposit);
+    EXPECT_EQ(acc.getHistory()[0].getAmount(),100);
+    EXPECT_EQ(acc.getHistory()[0].getBalanceAfter(),100);
 }
 
 TEST(AccountTest, AddRecordsHistoryWithdrawal) // тест на запись операции снятия в историю
@@ -106,9 +106,9 @@ TEST(AccountTest, AddRecordsHistoryWithdrawal) // тест на запись о�
     acc.add(100);
     acc.withdraw(50);
     ASSERT_EQ(acc.getHistory().size(), 2u);
-    EXPECT_EQ(acc.getHistory()[1].type, TransactionType::Withdrawal);
-    EXPECT_EQ(acc.getHistory()[1].amount, 50);
-    EXPECT_EQ(acc.getHistory()[1].balanceAfter, 50);
+    EXPECT_EQ(acc.getHistory()[1].getType(), TransactionType::Withdrawal);
+    EXPECT_EQ(acc.getHistory()[1].getAmount(),50);
+    EXPECT_EQ(acc.getHistory()[1].getBalanceAfter(),50);
 }
 
 TEST(AccountTest, FailedWithdrawNotInHistory) // тест на то, что неудачное снятие не попадает в историю
@@ -166,8 +166,8 @@ TEST(AccountTypesTest, CreditInterestOnDebt) // тест: на долг начи
     acc.monthlyUpdate();
     EXPECT_EQ(acc.checkBalance(), -10200);
     ASSERT_EQ(acc.getHistory().size(), 2u);
-    EXPECT_EQ(acc.getHistory()[1].type, TransactionType::Interest);
-    EXPECT_EQ(acc.getHistory()[1].amount, -200);
+    EXPECT_EQ(acc.getHistory()[1].getType(), TransactionType::Interest);
+    EXPECT_EQ(acc.getHistory()[1].getAmount(),-200);
 }
 
 TEST(AccountTypesTest, CreditNoInterestWhenPositive) // тест: если долга нет, проценты не начисляются
@@ -193,7 +193,7 @@ TEST(AccountTypesTest, SavingsInterest) // тест: на вклад начис�
     acc.add(12000);
     acc.monthlyUpdate();
     EXPECT_EQ(acc.checkBalance(), 12120);
-    EXPECT_EQ(acc.getHistory().back().type, TransactionType::Interest);
+    EXPECT_EQ(acc.getHistory().back().getType(), TransactionType::Interest);
 }
 
 TEST(AccountTypesTest, DebitMonthlyUpdateDoesNothing) // тест: у дебетового счета в конце месяца ничего не меняется
