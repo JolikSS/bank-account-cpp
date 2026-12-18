@@ -19,15 +19,17 @@
 
 ## Структура проекта
 
+Весь код разложен по классам. Вне классов только функция `main`: она создает банк и меню и запускает программу.
+
 | Файл | Что внутри |
 | --- | --- |
-| `Transaction.hpp` | запись об одной операции |
-| `Account.hpp`, `Account.cpp` | абстрактный базовый класс счета |
+| `Transaction.hpp`, `Transaction.cpp` | класс `Transaction` - запись об одной операции |
+| `Account.hpp`, `Account.cpp` | абстрактный базовый класс счета `Account` |
 | `AccountTypes.hpp`, `AccountTypes.cpp` | `DebitAccount`, `CreditAccount`, `SavingsAccount` |
-| `Client.hpp`, `Client.cpp` | клиент банка |
-| `Bank.hpp`, `Bank.cpp` | банк: клиенты, счета и операции с ними |
-| `Menu.hpp`, `Menu.cpp` | консольное меню сотрудника и клиента |
-| `Main.cpp` | выбор роли при запуске |
+| `Client.hpp`, `Client.cpp` | класс `Client` - клиент банка |
+| `Bank.hpp`, `Bank.cpp` | класс `Bank` - клиенты, счета и операции с ними |
+| `Menu.hpp`, `Menu.cpp` | класс `Menu` - консольное меню сотрудника и клиента |
+| `Main.cpp` | функция `main`: создает банк и меню |
 | `AccountTest.cpp`, `BankTest.cpp` | тесты GoogleTest |
 | `CMakeLists.txt`, `Makefile` | сборка |
 
